@@ -17,8 +17,10 @@ body {
 
 #game-container {
     position: relative;
-    width: 800px;
-    height: 480px;
+    width: 100vw;
+    height: calc(100vw * 480 / 800);
+    max-width: 800px;
+    max-height: 480px;
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 0 4px #222;
     border-radius: 12px;
     overflow: hidden;
@@ -52,7 +54,7 @@ canvas {
     font-size: 26px;
     font-weight: 900;
     color: white;
-    text-shadow: 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 0 4px 6px rgba(0,0,0,0.5);
+    text-shadow: 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 0 4px 6px rgba(0, 0, 0, 0.5);
     z-index: 10;
 }
 
@@ -83,7 +85,7 @@ canvas {
 h1 {
     font-size: 56px;
     margin-bottom: 24px;
-    text-shadow: 4px 4px 0 #e52521, 0 8px 10px rgba(0,0,0,0.6);
+    text-shadow: 4px 4px 0 #e52521, 0 8px 10px rgba(0, 0, 0, 0.6);
     letter-spacing: 3px;
     text-align: center;
 }
@@ -103,7 +105,7 @@ button {
     border: 4px solid white;
     border-radius: 12px;
     cursor: pointer;
-    box-shadow: 0 6px 0 #6e0806, 0 10px 10px rgba(0,0,0,0.5);
+    box-shadow: 0 6px 0 #6e0806, 0 10px 10px rgba(0, 0, 0, 0.5);
     transition: transform 0.1s, background 0.2s, box-shadow 0.1s;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -112,19 +114,102 @@ button {
 button:hover {
     background: linear-gradient(180deg, #ff413c 0%, #c41c19 100%);
     transform: translateY(2px);
-    box-shadow: 0 4px 0 #6e0806, 0 8px 8px rgba(0,0,0,0.5);
+    box-shadow: 0 4px 0 #6e0806, 0 8px 8px rgba(0, 0, 0, 0.5);
 }
 
 button:active {
     transform: translateY(6px);
-    box-shadow: 0 0 0 #6e0806, 0 2px 4px rgba(0,0,0,0.5);
+    box-shadow: 0 0 0 #6e0806, 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .controls {
     margin-top: 50px;
     font-size: 18px;
-    background: rgba(0,0,0,0.5);
+    background: rgba(0, 0, 0, 0.5);
     padding: 10px 20px;
     border-radius: 20px;
-    border: 1px solid rgba(255,255,255,0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Mobile Controls */
+#mobile-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    pointer-events: none;
+    z-index: 15;
+}
+
+.d-pad {
+    display: flex;
+    gap: 15px;
+}
+
+.m-btn {
+    pointer-events: auto;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    font-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(4px);
+    transition: background 0.1s;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    padding: 0;
+    box-shadow: none;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: bold;
+}
+
+.m-btn:active,
+.m-btn.active {
+    background: rgba(255, 255, 255, 0.6);
+    transform: none;
+    box-shadow: none;
+}
+
+#btn-jump {
+    width: 70px;
+    height: 70px;
+    font-size: 16px;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+@media (min-width: 801px) {
+    #mobile-controls {
+        display: none;
+    }
+}
+
+@media (max-width: 800px) {
+    #game-container {
+        border-radius: 0;
+        border: none;
+    }
+
+    .screen h1 {
+        font-size: 36px;
+    }
+
+    .screen p {
+        font-size: 18px;
+    }
+
+    #hud {
+        padding: 10px 20px;
+        font-size: 18px;
+    }
 }

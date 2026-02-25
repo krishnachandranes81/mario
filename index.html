@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Super Mario Bros Clone</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <div id="game-container">
         <canvas id="game-canvas"></canvas>
@@ -15,32 +17,41 @@
                 <span id="level-display">World: 1-1</span>
                 <span id="lives-display">Lives: 3</span>
             </div>
-            
+
             <div id="start-screen" class="screen">
                 <h1>SUPER MARIO CLONE</h1>
                 <p>Click anywhere to start!</p>
                 <div class="controls">Arrow Keys to move | Space to jump</div>
             </div>
-            
+
             <div id="game-over-screen" class="screen hidden">
                 <h1>GAME OVER</h1>
                 <p>Final Score: <span id="final-score">0</span></p>
                 <button id="restart-btn">Restart Game</button>
             </div>
-            
+
             <div id="win-screen" class="screen hidden">
                 <h1>LEVEL CLEARED!</h1>
                 <p>Proceeding to next area...</p>
             </div>
-            
+
             <div id="victory-screen" class="screen hidden">
                 <h1>YOU WIN!</h1>
                 <p>Thanks for playing!</p>
                 <button id="play-again-btn">Play Again</button>
             </div>
+
+            <div id="mobile-controls">
+                <div class="d-pad">
+                    <button id="btn-left" class="m-btn">◀</button>
+                    <button id="btn-right" class="m-btn">▶</button>
+                </div>
+                <button id="btn-jump" class="m-btn">▲<br>JUMP</button>
+            </div>
         </div>
     </div>
-    
+
     <script src="script.js"></script>
 </body>
+
 </html>

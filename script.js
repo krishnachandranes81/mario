@@ -663,8 +663,11 @@
 
         // Event Listeners
         uiElements.startScreen.addEventListener('click', startGame);
+        uiElements.startScreen.addEventListener('touchstart', (e) => { e.preventDefault(); startGame(); }, { passive: false });
         document.getElementById('restart-btn').addEventListener('click', resetSaveAndRestart);
+        document.getElementById('restart-btn').addEventListener('touchstart', (e) => { e.preventDefault(); resetSaveAndRestart(); }, { passive: false });
         document.getElementById('play-again-btn').addEventListener('click', resetSaveAndRestart);
+        document.getElementById('play-again-btn').addEventListener('touchstart', (e) => { e.preventDefault(); resetSaveAndRestart(); }, { passive: false });
 
         // Start Loop
         requestAnimationFrame(gameLoop);
@@ -696,6 +699,43 @@
             if (e.code === 'ArrowLeft') input.left = false;
             if (e.code === 'ArrowRight') input.right = false;
         });
+
+        // --- Mobile Touch Controls ---
+        const btnLeft = document.getElementById('btn-left');
+        const btnRight = document.getElementById('btn-right');
+        const btnJump = document.getElementById('btn-jump');
+
+        if (btnLeft && btnRight && btnJump) {
+            // Touch Left
+            btnLeft.addEventListener('touchstart', (e) => { e.preventDefault(); if (gameState === 'PLAYING') input.left = true; btnLeft.classList.add('active'); }, { passive: false });
+            btnLeft.addEventListener('touchend', (e) => { e.preventDefault(); input.left = false; btnLeft.classList.remove('active'); }, { passive: false });
+            btnLeft.addEventListener('touchcancel', (e) => { input.left = false; btnLeft.classList.remove('active'); }, { passive: false });
+
+            // Touch Right
+            btnRight.addEventListener('touchstart', (e) => { e.preventDefault(); if (gameState === 'PLAYING') input.right = true; btnRight.classList.add('active'); }, { passive: false });
+            btnRight.addEventListener('touchend', (e) => { e.preventDefault(); input.right = false; btnRight.classList.remove('active'); }, { passive: false });
+            btnRight.addEventListener('touchcancel', (e) => { input.right = false; btnRight.classList.remove('active'); }, { passive: false });
+
+            // Touch Jump
+            btnJump.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                btnJump.classList.add('active');
+                if (gameState === 'PLAYING') {
+                    if (!keys['Jump']) {
+                        input.up = true;
+                        keys['Jump'] = true;
+                    }
+                }
+            }, { passive: false });
+
+            btnJump.addEventListener('touchend', (e) => {
+                e.preventDefault();
+                btnJump.classList.remove('active');
+                input.up = false;
+                keys['Jump'] = false;
+            }, { passive: false });
+            btnJump.addEventListener('touchcancel', (e) => { btnJump.classList.remove('active'); input.up = false; keys['Jump'] = false; }, { passive: false });
+        }
     }
 
     function loadLevel(idx) {
