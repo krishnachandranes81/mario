@@ -1,0 +1,130 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    user-select: none;
+}
+
+body {
+    background-color: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#game-container {
+    position: relative;
+    width: 800px;
+    height: 480px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 0 4px #222;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #000;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: optimizeSpeed;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 26px;
+    font-weight: 900;
+    color: white;
+    text-shadow: 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 0 4px 6px rgba(0,0,0,0.5);
+    z-index: 10;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    pointer-events: auto;
+    z-index: 20;
+    opacity: 1;
+    transition: opacity 0.4s ease;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+h1 {
+    font-size: 56px;
+    margin-bottom: 24px;
+    text-shadow: 4px 4px 0 #e52521, 0 8px 10px rgba(0,0,0,0.6);
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+p {
+    font-size: 26px;
+    margin-bottom: 40px;
+    text-shadow: 1px 1px 2px #000;
+}
+
+button {
+    padding: 16px 40px;
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(180deg, #e52521 0%, #a4120f 100%);
+    border: 4px solid white;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #6e0806, 0 10px 10px rgba(0,0,0,0.5);
+    transition: transform 0.1s, background 0.2s, box-shadow 0.1s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    background: linear-gradient(180deg, #ff413c 0%, #c41c19 100%);
+    transform: translateY(2px);
+    box-shadow: 0 4px 0 #6e0806, 0 8px 8px rgba(0,0,0,0.5);
+}
+
+button:active {
+    transform: translateY(6px);
+    box-shadow: 0 0 0 #6e0806, 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.controls {
+    margin-top: 50px;
+    font-size: 18px;
+    background: rgba(0,0,0,0.5);
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
